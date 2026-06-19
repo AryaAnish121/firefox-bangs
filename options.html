@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Gemini Bangs Configuration</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="container">
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Gemini Bangs</h1>
+          <p class="subtitle">DuckDuckGo-style bangs and redirects for Firefox</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left side: General Settings -->
+      <section class="card settings-card">
+        <h2 class="card-title">General Settings</h2>
+        
+        <div class="form-group">
+          <label for="geminiAccount">Gemini Target Account</label>
+          <p class="field-desc">Choose which Google Gemini account profile to redirect to by default.</p>
+          <div class="select-wrapper">
+            <select id="geminiAccount">
+              <option value="https://gemini.google.com">Default Account (/u/0)</option>
+              <option value="https://gemini.google.com/u/1">Second Account (/u/1)</option>
+              <option value="https://gemini.google.com/u/2">Third Account (/u/2)</option>
+              <option value="custom">Custom URL...</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customUrlGroup" class="form-group hidden">
+          <label for="customGeminiUrl">Custom Gemini URL</label>
+          <input type="text" id="customGeminiUrl" placeholder="https://gemini.google.com/u/...">
+        </div>
+
+        <div class="form-group switch-group">
+          <div class="switch-text">
+            <label for="autoSubmit">Auto-Submit Prompts</label>
+            <p class="field-desc">Automatically send the prompt after redirecting to Gemini.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoSubmit">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="btn btn-save" id="saveGeneral">Save Configuration</button>
+        <span id="saveStatus" class="status-msg"></span>
+      </section>
+
+      <!-- Right side: Bangs Manager -->
+      <section class="card bangs-card">
+        <h2 class="card-title">Custom Bangs Manager</h2>
+        <p class="section-desc">Manage your custom bangs. Type the trigger in your browser search bar to redirect search queries to the specified template URL (use <code>{prompt}</code> for search term).</p>
+        
+        <div class="bangs-table-container">
+          <table class="bangs-table">
+            <thead>
+              <tr>
+                <th>Trigger</th>
+                <th>Redirect URL Template</th>
+                <th width="80">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bangsList">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="add-bang-form">
+          <h3>Add Custom Bang</h3>
+          <div class="form-row">
+            <div class="form-col col-trigger">
+              <input type="text" id="newTrigger" placeholder="e.g. !gpt">
+            </div>
+            <div class="form-col col-url">
+              <input type="text" id="newUrl" placeholder="e.g. https://chatgpt.com/?prompt={prompt}">
+            </div>
+            <div class="form-col col-btn">
+              <button class="btn btn-add" id="addBang">Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
