@@ -1,6 +1,11 @@
+# Packaged Extension Archives
+*.zip
+*.xpi
+
 # OS Files
 .DS_Store
 Thumbs.db
+
 
 # IDES and Editors
 .vscode/
